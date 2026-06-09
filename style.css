@@ -1,0 +1,332 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Cairo', sans-serif;
+}
+
+:root {
+    --primary-color: #e5a99e; /* وردي ناعم للهوية */
+    --secondary-color: #2b2b2b; /* أسود هادئ للنصوص */
+    --bg-light: #fbf7f4; /* خلفية نيود كريمية دافئة */
+    --white: #ffffff;
+}
+
+/* حركة التمرير السلس */
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px; /* لمنع حجب العنوان خلف النافبار */
+}
+
+body {
+    background-color: var(--white);
+    color: var(--secondary-color);
+    overflow-x: hidden;
+}
+
+/* --- شريط التنقل (النافبار) --- */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    background-color: var(--white);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+    position: fixed; /* يبقى ثابتاً في الأعلى */
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+}
+
+.navbar .logo {
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.navbar .logo span {
+    color: var(--primary-color);
+}
+
+.navbar .nav-links a {
+    text-decoration: none;
+    color: var(--secondary-color);
+    margin: 0 15px;
+    font-weight: 600;
+    transition: color 0.3s;
+    position: relative;
+    padding-bottom: 5px;
+}
+
+/* تأثير خط تحتي متحرك للزر النشط */
+.navbar .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--primary-color);
+    transition: width 0.3s ease;
+}
+
+.navbar .nav-links a:hover, .navbar .nav-links a.active {
+    color: var(--primary-color);
+}
+
+.navbar .nav-links a.active::after {
+    width: 100%;
+}
+
+.navbar .nav-icons {
+    display: flex;
+    gap: 15px;
+}
+
+.navbar .nav-icons .icon-btn {
+    color: var(--secondary-color);
+    font-size: 18px;
+    text-decoration: none;
+    position: relative;
+    transition: transform 0.2s;
+}
+
+.navbar .nav-icons .icon-btn:hover {
+    transform: scale(1.1);
+    color: var(--primary-color);
+}
+
+.cart-count {
+    position: absolute;
+    top: -8px;
+    right: -10px;
+    background-color: var(--primary-color);
+    color: white;
+    font-size: 11px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: transform 0.2s ease;
+}
+
+/* --- القسم الرئيسي (Hero) - كما في الصورة --- */
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: var(--bg-light);
+    padding: 100px 8% 60px; /* إضافة بادينغ علوي لتجنب النافبار الثابتة */
+    height: 100vh;
+}
+
+.hero-content {
+    flex: 1;
+    max-width: 550px;
+}
+
+.hero-content h1 {
+    font-size: 48px;
+    color: var(--secondary-color);
+    margin: 15px 0;
+    line-height: 1.3;
+}
+
+.hero-content .tagline {
+    color: var(--primary-color);
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.hero-content p {
+    color: #666;
+    margin-bottom: 30px;
+    font-size: 16px;
+}
+
+/* زر تسوق تفاعلي */
+.btn-shop {
+    display: inline-block;
+    padding: 12px 30px;
+    background-color: var(--secondary-color);
+    color: var(--white);
+    text-decoration: none;
+    border-radius: 30px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-shop i {
+    margin-right: 8px;
+    transition: transform 0.3s;
+}
+
+.btn-shop:hover {
+    background-color: var(--primary-color);
+    box-shadow: 0 5px 15px rgba(229, 169, 158, 0.4);
+}
+
+.btn-shop:hover i {
+    transform: translateX(-5px); /* حركة السهم لليسار في الواجهة العربية */
+}
+
+.hero-image {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.hero-image img {
+    max-width: 85%;
+    /* شكل صورة مموج عصري وفريد */
+    border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; 
+    box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+}
+
+/* --- أقسام المنتجات التفاعلية --- */
+.products-section {
+    padding: 80px 8%;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 32px;
+    margin-bottom: 40px;
+    position: relative;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 3px;
+    background-color: var(--primary-color);
+}
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+/* بطاقة المنتج وحركاتها */
+.product-card {
+    background-color: var(--white);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.02);
+    transition: transform 0.3s, box-shadow 0.3s;
+    position: relative;
+}
+
+.product-card:hover {
+    transform: translateY(-10px); /* البطاقة تطفو لأعلى عند الإشارة */
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+
+.product-img-container {
+    position: relative;
+    overflow: hidden;
+    background-color: #f9f9f9;
+    height: 320px;
+}
+
+.product-img-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+/* تأثير زووم للصورة عند التمرير */
+.product-card:hover .product-img-container img {
+    transform: scale(1.08);
+}
+
+/* أزرار الإجراءات التي تظهر من الأسفل */
+.product-actions {
+    position: absolute;
+    bottom: -50px;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    padding-bottom: 20px;
+    transition: bottom 0.3s ease;
+}
+
+.product-card:hover .product-actions {
+    bottom: 0; /* تصعد وتظهر داخل الصورة */
+}
+
+.action-btn {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    border: none;
+    background-color: var(--white);
+    color: var(--secondary-color);
+    font-size: 16px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    transition: all 0.3s;
+}
+
+.action-btn:hover {
+    background-color: var(--primary-color);
+    color: var(--white);
+}
+
+.product-info {
+    padding: 20px;
+    text-align: center;
+}
+
+.product-info h3 {
+    font-size: 16px;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.stars {
+    color: #ffa800;
+    font-size: 12px;
+    margin-bottom: 8px;
+}
+
+.price {
+    font-weight: 700;
+    color: var(--primary-color);
+    font-size: 18px;
+}
+
+/* --- تنسيقات حركة الظهور الانسيابي عند التمرير --- */
+.animate-on-scroll {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.8s ease-out;
+}
+
+.animate-on-scroll.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* توافق الشاشات (Responsive) */
+@media (max-width: 768px) {
+    .navbar { padding: 15px 5%; }
+    .navbar .nav-links { display: none; } /* لإبقاء التصميم بسيطاً على الجوال */
+    .hero { flex-direction: column; height: auto; text-align: center; padding-top: 100px; }
+    .hero-content h1 { font-size: 32px; }
+    .hero-image { margin-top: 40px; }
+}
